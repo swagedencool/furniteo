@@ -1,0 +1,10 @@
+# Identifiants de base de données : ne jamais versionner
+config/identifiants.php
+# Images téléversées depuis l'admin
+uploads/*
+!uploads/.htaccess
+# Médias de présentation (vidéos, GIF) : hors du dépôt
+presentation/
+*.zip
+# Réglages locaux de l'éditeur / assistant
+.claude/

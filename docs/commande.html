@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livraison · furniteo</title>
+  <meta name="description" content="Mobilier présent, jamais bruyant. Dessiné à Copenhague, fabriqué lentement par des ateliers européens.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Toutes les feuilles de style du site, regroupées et compressées (voir assets/paquet.php) -->
+  <link rel="stylesheet" href="/furniteo/assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='600' fill='%23f2efe8' text-anchor='middle'>f</text></svg>">
+  <script nonce="TZf8ZHaxT0+Y/bMZE41sYw==">
+    // ?capture : rendu figé pour les captures d'écran (vidéo de présentation) : ni intro, ni apparitions.
+    var captureEcran = /[?&]capture\b/.test(location.search);
+    // Le JavaScript est disponible : les effets d'apparition peuvent masquer les éléments au départ.
+    if (!captureEcran) document.documentElement.classList.add('js');
+    else document.addEventListener('DOMContentLoaded', function () {
+      // En capture, toutes les images se chargent tout de suite (pas de chargement différé)
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+    // Intro du logo : une seule fois par session, jamais si l'utilisateur limite les animations.
+    // Posé avant l'affichage pour éviter de voir le site une fraction de seconde.
+    try {
+      if (!captureEcran && !sessionStorage.getItem('furniteo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('avec-intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/furniteo/assets/site.js" defer></script>
+  <script src="/furniteo/assets/demo/donnees.js" defer></script>
+  <script src="/furniteo/assets/demo/demo.js" defer></script>
+</head>
+<body class="" data-base="/furniteo/" data-csrf="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">
+<div class="demo-bandeau" role="note" style="background:#111110;color:#f2efe8;font:500 12.5px/1.4 Inter,sans-serif;text-align:center;padding:.5rem 1rem">Version de démonstration : les commandes et les comptes ne sont pas réels, tout reste dans ton navigateur.</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <button class="intro__passer" type="button" tabindex="-1">Passer</button>
+</div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="conteneur topbar__inner">
+    <span>Édition 04 — Automne / Hiver 2026</span>
+    <span class="topbar__centre">−10 % sur ta première commande avec le code <strong>BIENVENUE10</strong></span>
+    <span class="topbar__droite"><a href="/furniteo/suivi.html">Suivre ma commande</a> · Livraison offerte en Europe</span>
+  </div>
+</div>
+
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <button class="entete__burger icone-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu>
+      <svg class="icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Ouvrir le menu</span>
+    </button>
+
+    <a class="logo" href="/furniteo/">furniteo</a>
+
+    <nav class="nav" id="nav-principale" aria-label="Catégories">
+      <ul>
+                  <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+                  <li><a href="/furniteo/collections.html">Collections</a></li>
+                <li class="nav__mobile-only"><a href="/furniteo/favoris.html">Favoris</a></li>
+        <li class="nav__mobile-only"><a href="/furniteo/compte/connexion.html">Se connecter</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__actions">
+      <a class="icone-btn" href="/furniteo/boutique.html#recherche" data-ouvrir-recherche aria-controls="panneau-recherche" aria-expanded="false">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/compte/connexion.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="sr">Se connecter</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/favoris.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span class="sr">Favoris</span>
+      </a>
+      <a class="icone-btn panier-lien" href="/furniteo/panier.html" aria-current="page">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>        <span class="panier-lien__nb" data-panier-nb>15</span>
+        <span class="sr">article(s) dans le panier</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recherche" id="panneau-recherche" hidden>
+    <form class="conteneur recherche__form" action="/furniteo/boutique.html" method="get" role="search">
+      <label class="sr" for="recherche-q">Rechercher un produit</label>
+      <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>      <input id="recherche-q" name="q" type="search" placeholder="Rechercher une pièce, une matière…" autocomplete="off"
+             aria-autocomplete="list" aria-controls="recherche-suggestions" data-recherche>
+      <button class="icone-btn" type="button" data-fermer-recherche><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer la recherche</span></button>
+    </form>
+    <div class="conteneur">
+      <ul class="recherche__suggestions" id="recherche-suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+      <p class="recherche__etat" role="status" aria-live="polite" data-recherche-etat></p>
+    </div>
+  </div>
+</header>
+
+<div class="tiroir-fond" data-tiroir-fond hidden></div>
+<aside class="tiroir" id="mini-panier" aria-labelledby="mini-panier-titre" role="dialog" aria-modal="true" hidden data-tiroir>
+  <div class="tiroir__tete">
+    <h2 id="mini-panier-titre">Ton panier</h2>
+    <button class="icone-btn" type="button" data-fermer-tiroir><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer le panier</span></button>
+  </div>
+  <div class="tiroir__corps" data-tiroir-corps aria-live="polite"></div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="contenu" tabindex="-1">
+
+<div class="page-tete">
+  <div class="conteneur">
+    <h1>Livraison</h1>
+    <ol class="etapes" aria-label="Étapes de la commande">
+      <li><b>1</b> <a href="/furniteo/panier.html">Panier</a></li>
+      <li aria-current="step"><b>2</b> Livraison</li>
+      <li><b>3</b> Confirmation</li>
+    </ol>
+  </div>
+</div>
+
+<form class="conteneur panier" method="post" action="/furniteo/commande.html" novalidate data-une-fois>
+  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">  <div>
+        
+    <section class="bloc" aria-labelledby="contact-titre">
+      <h2 id="contact-titre">Contact</h2>
+              <p class="texte-doux texte-petit" style="margin:-.5rem 0 1rem">Déjà client ? <a href="/furniteo/compte/connexion.html?retour=commande.php">Connecte-toi</a> pour préremplir tes informations. Tu peux aussi commander sans compte.</p>
+            <div class="champ"><label for="email">Adresse e-mail</label><input id="email" name="email" value="" type="email" autocomplete="email" required></div>      <div class="champ"><label for="telephone">Téléphone (facultatif, pour le livreur)</label><input id="telephone" name="telephone" value="" type="tel" autocomplete="tel"></div>    </section>
+
+    <section class="bloc" aria-labelledby="adresse-titre">
+      <h2 id="adresse-titre">Adresse de livraison</h2>
+      <div class="champs-2">
+        <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" value="" autocomplete="given-name" required></div>        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" value="" autocomplete="family-name" required></div>      </div>
+      <div class="champ"><label for="adresse">Adresse</label><input id="adresse" name="adresse" value="" autocomplete="street-address" required></div>      <div class="champs-3">
+        <div class="champ"><label for="code_postal">Code postal</label><input id="code_postal" name="code_postal" value="" autocomplete="postal-code" inputmode="text" required></div>        <div class="champ"><label for="ville">Ville</label><input id="ville" name="ville" value="" autocomplete="address-level2" required></div>      </div>
+      <div class="champ">
+        <label for="pays">Pays</label>
+        <select id="pays" name="pays" autocomplete="country-name">
+                      <option selected>France</option>
+                      <option>Belgique</option>
+                      <option>Suisse</option>
+                      <option>Luxembourg</option>
+                      <option>Allemagne</option>
+                      <option>Italie</option>
+                      <option>Espagne</option>
+                      <option>Pays-Bas</option>
+                      <option>Danemark</option>
+                  </select>
+              </div>
+          </section>
+
+    <section class="bloc" aria-labelledby="livraison-titre">
+      <h2 id="livraison-titre">Mode de livraison</h2>
+      <fieldset class="options-livraison">
+        <legend class="sr">Choisis un mode de livraison</legend>
+                  <label class="option">
+            <input type="radio" name="livraison" value="standard" checked>
+            <span>Livraison offerte<small>Partout en Europe, 5 à 8 jours ouvrés</small></span>
+            <strong>Offerte</strong>
+          </label>
+                  <label class="option">
+            <input type="radio" name="livraison" value="installation">
+            <span>Livraison en pièce et installation<small>Créneau de 2 h, emballages repris</small></span>
+            <strong>149 €</strong>
+          </label>
+              </fieldset>
+      <div class="champ" style="margin-top:1.25rem">
+        <label for="note">Instructions de livraison (facultatif)</label>
+        <textarea id="note" name="note" maxlength="500" placeholder="Code d'accès, étage, ascenseur…"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <aside class="recap" aria-labelledby="recap-titre">
+    <h2 id="recap-titre">Ta commande</h2>
+    <ul class="recap__articles">
+              <li><img src="/furniteo/assets/img/arc-bench.webp" alt="" width="56" height="64"><span>Arc Banquette <span class="texte-doux">× 1</span></span><span>2 100 €</span></li>
+              <li><img src="/furniteo/assets/img/raku-floor-lamp.webp" alt="" width="56" height="64"><span>Raku Lampadaire <span class="texte-doux">× 1</span></span><span>1 250 €</span></li>
+              <li><img src="/furniteo/assets/img/fold-dining-table.webp" alt="" width="56" height="64"><span>Fold Table de repas <span class="texte-doux">× 1</span></span><span>4 400 €</span></li>
+              <li><img src="/furniteo/assets/img/solace-lounge-chair.webp" alt="" width="56" height="64"><span>Solace Fauteuil lounge <span class="texte-doux">× 1</span></span><span>2 950 €</span></li>
+              <li><img src="/furniteo/assets/img/ruban-tabouret.webp" alt="" width="56" height="64"><span>Ruban Tabouret haut <span class="texte-doux">× 1</span></span><span>690 €</span></li>
+              <li><img src="/furniteo/assets/img/vase-ondine.webp" alt="" width="56" height="64"><span>Ondine Vase <span class="texte-doux">× 1</span></span><span>160 €</span></li>
+              <li><img src="/furniteo/assets/img/suspension-lune.webp" alt="" width="56" height="64"><span>Lune Suspension <span class="texte-doux">× 1</span></span><span>480 €</span></li>
+              <li><img src="/furniteo/assets/img/table-colonne.webp" alt="" width="56" height="64"><span>Colonne Table d&#039;appoint <span class="texte-doux">× 1</span></span><span>690 €</span></li>
+              <li><img src="/furniteo/assets/img/table-ovale.webp" alt="" width="56" height="64"><span>Ovale Table de repas <span class="texte-doux">× 1</span></span><span>5 200 €</span></li>
+              <li><img src="/furniteo/assets/img/linea-chair.webp" alt="" width="56" height="64"><span>Línea Chaise <span class="texte-doux">× 1</span></span><span>1 180 €</span></li>
+              <li><img src="/furniteo/assets/img/papillon-tabouret.webp" alt="" width="56" height="64"><span>Papillon Tabouret <span class="texte-doux">× 1</span></span><span>520 €</span></li>
+              <li><img src="/furniteo/assets/img/fauteuil-pebble.webp" alt="" width="56" height="64"><span>Pebble Fauteuil <span class="texte-doux">× 1</span></span><span>1 890 €</span></li>
+              <li><img src="/furniteo/assets/img/canape-serein.webp" alt="" width="56" height="64"><span>Serein Canapé trois places <span class="texte-doux">× 1</span></span><span>7 900 €</span></li>
+              <li><img src="/furniteo/assets/img/hero-arc-sofa.webp" alt="" width="56" height="64"><span>Arc No. 02 Canapé modulable <span class="texte-doux">× 1</span></span><span>6 800 €</span></li>
+              <li><img src="https://www.uber-modern.com/4702-um_product_detail/artifort-pierre-paulin-rdi-ribbon.jpg" alt="" width="56" height="64"><span>Artifort Ribbon Pierre Paulin <span class="texte-doux">× 1</span></span><span>6 600 €</span></li>
+          </ul>
+    <dl style="margin-top:1rem">
+      <div><dt>Sous-total</dt><dd>42 810 €</dd></div>
+            <div><dt>Livraison</dt><dd data-frais>Offerte</dd></div>
+      <div class="recap__total"><dt>Total TTC</dt><dd data-total>42 810 €</dd></div>
+    </dl>
+    <div class="avertissement-paiement" style="margin:1.25rem 0 0">
+      <span aria-hidden="true">ⓘ</span>
+      <p><strong>Projet de test.</strong> Aucun paiement n'est demandé : ta commande sera enregistrée « en attente de paiement ».</p>
+    </div>
+    <button class="btn btn--plein" type="submit">Confirmer la commande</button>
+    <p class="recap__note">En confirmant, tu acceptes nos <a href="/furniteo/page-cgv.html">conditions de vente</a>.</p>
+  </aside>
+</form>
+
+<script nonce="TZf8ZHaxT0+Y/bMZE41sYw==">
+  // Met à jour le total quand on change de mode de livraison (le serveur recalcule de toute façon)
+  (() => {
+    const sousTotal = 42810;
+    const frais = {"standard":0,"installation":149};
+    const fmt = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+    document.querySelectorAll('[name="livraison"]').forEach((r) => r.addEventListener('change', () => {
+      const f = frais[r.value] || 0;
+      document.querySelector('[data-frais]').textContent = f ? fmt(f) : 'Offerte';
+      document.querySelector('[data-total]').textContent = fmt(sousTotal + f);
+    }));
+  })();
+</script>
+
+</main>
+
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="/furniteo/">furniteo</a>
+        <p>Du mobilier durable pour des espaces réfléchis. Dessiné à Copenhague, fabriqué partout en Europe.</p>
+        <ul class="pied__social">
+          <li><a class="icone-btn icone-btn--rond" href="https://www.instagram.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://x.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span class="sr">X</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://www.linkedin.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v9M5 6v.5M10 19v-9M10 14c0-2.5 1.5-4 3.5-4S17 11.5 17 14v5"/></svg><span class="sr">LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="pied__col" aria-label="Collection">
+        <h2>Collection</h2>
+        <ul>
+          <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+          <li><a href="/furniteo/collections.html">Collections</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="La maison">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="/furniteo/page-histoire.html">Notre histoire</a></li>
+          <li><a href="/furniteo/designer-philippe-starck.html">Designers</a></li>
+          <li><a href="/furniteo/materiaux.html">Matières</a></li>
+          <li><a href="/furniteo/page-showrooms.html">Showrooms</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="Service client">
+        <h2>Service client</h2>
+        <ul>
+          <li><a href="/furniteo/page-livraison.html">Livraison</a></li>
+          <li><a href="/furniteo/page-entretien.html">Guide d'entretien</a></li>
+          <li><a href="/furniteo/contact.html">Contact</a></li>
+          <li><a href="/furniteo/suivi.html">Suivre ma commande</a></li>
+          <li><a href="/furniteo/page-retours.html">Retours et échanges</a></li>
+          <li><a href="/furniteo/page-faq.html">Questions fréquentes</a></li>
+          <li><a href="/furniteo/compte/connexion.html">Mon compte</a></li>
+        </ul>
+      </nav>
+      <div class="pied__col">
+        <h2>Copenhague</h2>
+        <address>Frederiksgade 7<br>1265 København K<br>Lun–sam · 10h–18h</address>
+      </div>
+    </div>
+    <p class="pied__geant" aria-hidden="true">furniteo</p>
+    <div class="pied__bas">
+      <span>© 2026 furniteo · Projet de test, aucun paiement réel</span>
+      <ul>
+        <li><a href="/furniteo/page-confidentialite.html">Confidentialité</a></li>
+        <li><a href="/furniteo/page-cgv.html">Conditions</a></li>
+        <li><a href="/furniteo/page-accessibilite.html">Accessibilité</a></li>
+        <li><span>FR / EUR</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

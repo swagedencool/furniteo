@@ -1,0 +1,60 @@
+ErrorDocument 404 /furniteo/404.php
+ErrorDocument 403 /furniteo/404.php
+Options -Indexes
+ServerSignature Off
+
+# ---------- Sécurité : fichiers et dossiers jamais servis ----------
+# Code serveur, scripts d'installation (SQL), outils internes
+RedirectMatch 404 ^/furniteo/(config|includes|install)/
+# Fichiers et dossiers cachés (.claude, .git, .htaccess, .gitignore…) et fichiers techniques
+RedirectMatch 404 /\.(?!well-known)
+<FilesMatch "\.(sql|md|ini|log|bak|old|orig|swp|dist|sh|py|lock)$|~$">
+  Require all denied
+</FilesMatch>
+
+# ---------- Sécurité : PHP ----------
+<IfModule php_module>
+  # Aucun message d'erreur technique affiché au visiteur (ils vont dans le journal)
+  php_flag display_errors Off
+  php_flag display_startup_errors Off
+  php_flag log_errors On
+  # Ne pas annoncer la version de PHP
+  php_flag expose_php Off
+  # Sessions : identifiant imposé refusé, cookie uniquement
+  php_flag session.use_strict_mode On
+  php_flag session.use_only_cookies On
+  # Pas d'inclusion de fichiers distants
+  php_flag allow_url_include Off
+  # Téléversements : 6 Mo maximum (l'admin accepte 5 Mo d'image)
+  php_value upload_max_filesize 6M
+  php_value post_max_size 8M
+</IfModule>
+
+# ---------- Sécurité : en-têtes pour les fichiers statiques ----------
+# (les pages PHP envoient en plus une politique CSP complète, voir config/auth.php)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always unset X-Powered-By
+</IfModule>
+
+# ---------- Performance ----------
+# Pages PHP compressées en gzip (mod_deflate n'est pas activé sur XAMPP)
+<IfModule php_module>
+  php_flag zlib.output_compression On
+  php_value zlib.output_compression_level 5
+</IfModule>
+
+# Cache navigateur : les images changent rarement (30 jours).
+# Les CSS/JS passent par assets/paquet.php, versionné, donc mis en cache un an.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# La page de connexion administrateur n'est accessible que depuis cet ordinateur
+<Files "login.php">
+  Require local
+</Files>

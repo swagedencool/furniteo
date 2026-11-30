@@ -1,0 +1,21 @@
+/* Intro du logo à l'ouverture du site */
+.intro { display: none; }
+.avec-intro .intro {
+  display: block; position: fixed; inset: 0; z-index: 1000; background: #0b0b0a; cursor: pointer;
+  transition: opacity .9s cubic-bezier(.4, 0, .2, 1), visibility .9s;
+  /* Filet de sécurité : si le JavaScript ne se charge pas, le voile disparaît seul */
+  animation: intro-secours .6s 6s forwards;
+}
+.avec-intro body { overflow: hidden; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro__passer {
+  position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 1;
+  font: 500 12px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(242, 239, 232, .65); background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: .7rem 1rem; cursor: pointer;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.intro__passer:hover { color: #f2efe8; background: rgba(255, 255, 255, .12); }
+.intro__passer:focus-visible { outline: 2px solid #c6aa90; outline-offset: 3px; }
+.intro.intro--sortie { opacity: 0; visibility: hidden; }
+@keyframes intro-secours { to { opacity: 0; visibility: hidden; } }

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toute la collection · furniteo</title>
+  <meta name="description" content="Mobilier présent, jamais bruyant. Dessiné à Copenhague, fabriqué lentement par des ateliers européens.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Toutes les feuilles de style du site, regroupées et compressées (voir assets/paquet.php) -->
+  <link rel="stylesheet" href="/furniteo/assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='600' fill='%23f2efe8' text-anchor='middle'>f</text></svg>">
+  <script nonce="9Ul/BSp7bL2Ujo9dCHNiBg==">
+    // ?capture : rendu figé pour les captures d'écran (vidéo de présentation) : ni intro, ni apparitions.
+    var captureEcran = /[?&]capture\b/.test(location.search);
+    // Le JavaScript est disponible : les effets d'apparition peuvent masquer les éléments au départ.
+    if (!captureEcran) document.documentElement.classList.add('js');
+    else document.addEventListener('DOMContentLoaded', function () {
+      // En capture, toutes les images se chargent tout de suite (pas de chargement différé)
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+    // Intro du logo : une seule fois par session, jamais si l'utilisateur limite les animations.
+    // Posé avant l'affichage pour éviter de voir le site une fraction de seconde.
+    try {
+      if (!captureEcran && !sessionStorage.getItem('furniteo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('avec-intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/furniteo/assets/site.js" defer></script>
+  <script src="/furniteo/assets/demo/donnees.js" defer></script>
+  <script src="/furniteo/assets/demo/demo.js" defer></script>
+</head>
+<body class="" data-base="/furniteo/" data-csrf="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">
+<div class="demo-bandeau" role="note" style="background:#111110;color:#f2efe8;font:500 12.5px/1.4 Inter,sans-serif;text-align:center;padding:.5rem 1rem">Version de démonstration : les commandes et les comptes ne sont pas réels, tout reste dans ton navigateur.</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <button class="intro__passer" type="button" tabindex="-1">Passer</button>
+</div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="conteneur topbar__inner">
+    <span>Édition 04 — Automne / Hiver 2026</span>
+    <span class="topbar__centre">−10 % sur ta première commande avec le code <strong>BIENVENUE10</strong></span>
+    <span class="topbar__droite"><a href="/furniteo/suivi.html">Suivre ma commande</a> · Livraison offerte en Europe</span>
+  </div>
+</div>
+
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <button class="entete__burger icone-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu>
+      <svg class="icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Ouvrir le menu</span>
+    </button>
+
+    <a class="logo" href="/furniteo/">furniteo</a>
+
+    <nav class="nav" id="nav-principale" aria-label="Catégories">
+      <ul>
+                  <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+                  <li><a href="/furniteo/collections.html">Collections</a></li>
+                <li class="nav__mobile-only"><a href="/furniteo/favoris.html">Favoris</a></li>
+        <li class="nav__mobile-only"><a href="/furniteo/compte/connexion.html">Se connecter</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__actions">
+      <a class="icone-btn" href="/furniteo/boutique.html#recherche" data-ouvrir-recherche aria-controls="panneau-recherche" aria-expanded="false">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/compte/connexion.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="sr">Se connecter</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/favoris.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span class="sr">Favoris</span>
+      </a>
+      <a class="icone-btn panier-lien" href="/furniteo/panier.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>        <span class="panier-lien__nb" data-panier-nb>0</span>
+        <span class="sr">article(s) dans le panier</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recherche" id="panneau-recherche" hidden>
+    <form class="conteneur recherche__form" action="/furniteo/boutique.html" method="get" role="search">
+      <label class="sr" for="recherche-q">Rechercher un produit</label>
+      <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>      <input id="recherche-q" name="q" type="search" placeholder="Rechercher une pièce, une matière…" autocomplete="off"
+             aria-autocomplete="list" aria-controls="recherche-suggestions" data-recherche>
+      <button class="icone-btn" type="button" data-fermer-recherche><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer la recherche</span></button>
+    </form>
+    <div class="conteneur">
+      <ul class="recherche__suggestions" id="recherche-suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+      <p class="recherche__etat" role="status" aria-live="polite" data-recherche-etat></p>
+    </div>
+  </div>
+</header>
+
+<div class="tiroir-fond" data-tiroir-fond hidden></div>
+<aside class="tiroir" id="mini-panier" aria-labelledby="mini-panier-titre" role="dialog" aria-modal="true" hidden data-tiroir>
+  <div class="tiroir__tete">
+    <h2 id="mini-panier-titre">Ton panier</h2>
+    <button class="icone-btn" type="button" data-fermer-tiroir><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer le panier</span></button>
+  </div>
+  <div class="tiroir__corps" data-tiroir-corps aria-live="polite"></div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="contenu" tabindex="-1">
+
+<div class="page-tete">
+  <div class="conteneur">
+    <ol class="fil" aria-label="Fil d'Ariane">
+      <li><a href="/furniteo/">Accueil</a></li>
+              <li aria-current="page">Collection</li>
+          </ol>
+    <h1>Toute la collection</h1>
+    <p>Des pièces discrètement expressives, composées pour vivre ensemble ou seules.</p>
+  </div>
+</div>
+
+<div class="conteneur catalogue">
+  <aside aria-label="Filtres">
+    <form class="filtres" method="get" action="/furniteo/boutique.html" id="recherche">
+                  
+      <nav class="filtres__cats" aria-label="Catégories" style="margin-bottom:1.75rem">
+        <p class="filtres__titre">Catégories</p>
+        <ul>
+          <li><a href="/furniteo/boutique.html" aria-current="page"><span>Tout</span></a></li>
+                      <li><a href="/furniteo/boutique.html?categorie=assises"><span>Assises</span><span>9</span></a></li>
+                      <li><a href="/furniteo/boutique.html?categorie=tables"><span>Tables</span><span>3</span></a></li>
+                      <li><a href="/furniteo/boutique.html?categorie=luminaires"><span>Luminaires</span><span>2</span></a></li>
+                      <li><a href="/furniteo/boutique.html?categorie=objets"><span>Objets</span><span>1</span></a></li>
+                  </ul>
+      </nav>
+
+      <fieldset>
+        <legend>Prix (€)</legend>
+        <div class="filtres__prix">
+          <div><label class="sr" for="prix_min">Prix minimum</label><input id="prix_min" name="prix_min" type="number" min="0" step="10" placeholder="Min" inputmode="numeric" value=""></div>
+          <div><label class="sr" for="prix_max">Prix maximum</label><input id="prix_max" name="prix_max" type="number" min="0" step="10" placeholder="Max" inputmode="numeric" value=""></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Affiner</legend>
+        <label class="case"><input type="checkbox" name="dispo" value="1"> En stock uniquement</label>
+        <label class="case" style="margin-top:.5rem"><input type="checkbox" name="nouveautes" value="1"> Nouveautés</label>
+      </fieldset>
+
+      <button class="btn btn--contour btn--petit" type="submit">Appliquer les filtres</button>
+    </form>
+  </aside>
+
+  <section aria-labelledby="resultats-titre">
+    <div class="barre-outils">
+      <p id="resultats-titre" role="status">15 pièces</p>
+      <form method="get" action="/furniteo/boutique.html">
+                                <label>Trier par
+          <select name="tri" data-envoi-auto>
+                          <option value="nouveautes" selected>Nouveautés</option>
+                          <option value="prix_asc">Prix croissant</option>
+                          <option value="prix_desc">Prix décroissant</option>
+                          <option value="nom">Nom (A-Z)</option>
+                      </select>
+        </label>
+        <noscript><button class="btn btn--petit" type="submit">Trier</button></noscript>
+      </form>
+    </div>
+
+    
+    
+          <div class="grille-produits grille-produits--3">
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-arc-banquette.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/arc-bench.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Nouveau</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="7">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Arc Banquette » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="7">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Arc Banquette</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-arc-banquette.html">Arc Banquette</a></h3>
+    <p class="carte__prix">2 100 €</p>
+    <p class="carte__meta">Assises · VLR 029</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-raku-lampadaire.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/raku-floor-lamp.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Réassort</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="6">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Raku Lampadaire » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="6">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Raku Lampadaire</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-raku-lampadaire.html">Raku Lampadaire</a></h3>
+    <p class="carte__prix">1 250 €</p>
+    <p class="carte__meta">Luminaires · VLR 017</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-fold-table-de-repas.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/fold-dining-table.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Édition de 40</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="5">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Fold Table de repas » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="5">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Fold Table de repas</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-fold-table-de-repas.html">Fold Table de repas</a></h3>
+    <p class="carte__prix">4 400 €</p>
+    <p class="carte__meta">Tables · VLR 034</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-solace-fauteuil-lounge.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/solace-lounge-chair.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Nouveau</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="4">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Solace Fauteuil lounge » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="4">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Solace Fauteuil lounge</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-solace-fauteuil-lounge.html">Solace Fauteuil lounge</a></h3>
+    <p class="carte__prix">2 950 €</p>
+    <p class="carte__meta">Assises · VLR 021</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-ruban-tabouret-haut.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/ruban-tabouret.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Nouveau</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="16">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Ruban Tabouret haut » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="16">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Ruban Tabouret haut</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-ruban-tabouret-haut.html">Ruban Tabouret haut</a></h3>
+    <p class="carte__prix">690 €</p>
+    <p class="carte__meta">Assises · VLR 053</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-ondine-vase.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/vase-ondine.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="15">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Ondine Vase » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="15">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Ondine Vase</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-ondine-vase.html">Ondine Vase</a></h3>
+    <p class="carte__prix">160 €</p>
+    <p class="carte__meta">Objets · VLR 061</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-lune-suspension.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/suspension-lune.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="14">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Lune Suspension » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="14">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Lune Suspension</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-lune-suspension.html">Lune Suspension</a></h3>
+    <p class="carte__prix">480 €</p>
+    <p class="carte__meta">Luminaires · VLR 019</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-colonne-table-appoint.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/table-colonne.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="13">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Colonne Table d&#039;appoint » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="13">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Colonne Table d&#039;appoint</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-colonne-table-appoint.html">Colonne Table d&#039;appoint</a></h3>
+    <p class="carte__prix">690 €</p>
+    <p class="carte__meta">Tables · VLR 038</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-ovale-table-de-repas.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/table-ovale.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="12">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Ovale Table de repas » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="12">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Ovale Table de repas</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-ovale-table-de-repas.html">Ovale Table de repas</a></h3>
+    <p class="carte__prix">5 200 €</p>
+    <p class="carte__meta">Tables · VLR 036</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-linea-chaise.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/linea-chair.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+          <span class="badge">Édition limitée</span>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="11">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Línea Chaise » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="11">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Línea Chaise</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-linea-chaise.html">Línea Chaise</a></h3>
+    <p class="carte__prix">1 180 €</p>
+    <p class="carte__meta">Assises · VLR 050</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-papillon-tabouret.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/papillon-tabouret.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="10">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Papillon Tabouret » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="10">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Papillon Tabouret</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-papillon-tabouret.html">Papillon Tabouret</a></h3>
+    <p class="carte__prix">520 €</p>
+    <p class="carte__meta">Assises · VLR 052</p>
+  </div>
+</article>
+                  <article class="carte">
+  <div class="carte__media">
+    <a href="/furniteo/produit-pebble-fauteuil.html" tabindex="-1" aria-hidden="true">
+      <img src="/furniteo/assets/img/fauteuil-pebble.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+    </a>
+        <form class="carte__favori" action="/furniteo/actions/favori.html" method="post" data-favori>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="produit_id" value="9">
+      <input type="hidden" name="retour" value="boutique.php">
+      <button class="icone-btn" type="submit" aria-pressed="false">
+        <span class="si-off"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></span><span class="si-on"><svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor"/></svg></span>
+        <span class="sr">Ajouter « Pebble Fauteuil » aux favoris</span>
+      </button>
+    </form>
+          <form class="carte__ajout" action="/furniteo/actions/panier.html" method="post" data-ajout-panier>
+        <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">        <input type="hidden" name="action" value="ajouter">
+        <input type="hidden" name="produit_id" value="9">
+        <button class="btn btn--clair btn--petit" type="submit">Ajouter au panier<span class="sr"> : Pebble Fauteuil</span></button>
+      </form>
+      </div>
+  <div class="carte__infos">
+    <h3 class="carte__nom"><a href="/furniteo/produit-pebble-fauteuil.html">Pebble Fauteuil</a></h3>
+    <p class="carte__prix">1 890 €</p>
+    <p class="carte__meta">Assises · VLR 044</p>
+  </div>
+</article>
+              </div>
+
+              <nav class="pagination" aria-label="Pagination">
+                                              <span aria-current="page">1</span>
+                                                <a href="/furniteo/boutique.html?page=2"><span class="sr">Page </span>2</a>
+                                            <a href="/furniteo/boutique.html?page=2"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg><span class="sr">Page suivante</span></a>
+                  </nav>
+            </section>
+</div>
+
+</main>
+
+<section class="newsletter" aria-labelledby="newsletter-titre">
+  <div class="newsletter__img">
+    <img src="/furniteo/assets/img/newsletter-chair.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+  </div>
+  <div class="newsletter__corps">
+    <p class="surtitre">furniteo Notes · Lettres occasionnelles</p>
+    <h2 class="titre-xl" id="newsletter-titre">Objets nouveaux, techniques anciennes, pièces réfléchies.</h2>
+    <form class="newsletter__form" action="/furniteo/newsletter.html" method="post" data-newsletter>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="retour" value="boutique.php">
+      <label class="sr" for="newsletter-email">Adresse e-mail</label>
+      <input id="newsletter-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      <button type="submit">S'inscrire <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+    </form>
+        <p class="newsletter__mention">En vous inscrivant, vous acceptez notre <a href="/furniteo/page-confidentialite.html">politique de confidentialité</a>. Désinscription à tout moment.</p>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="/furniteo/">furniteo</a>
+        <p>Du mobilier durable pour des espaces réfléchis. Dessiné à Copenhague, fabriqué partout en Europe.</p>
+        <ul class="pied__social">
+          <li><a class="icone-btn icone-btn--rond" href="https://www.instagram.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://x.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span class="sr">X</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://www.linkedin.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v9M5 6v.5M10 19v-9M10 14c0-2.5 1.5-4 3.5-4S17 11.5 17 14v5"/></svg><span class="sr">LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="pied__col" aria-label="Collection">
+        <h2>Collection</h2>
+        <ul>
+          <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+          <li><a href="/furniteo/collections.html">Collections</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="La maison">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="/furniteo/page-histoire.html">Notre histoire</a></li>
+          <li><a href="/furniteo/designer-philippe-starck.html">Designers</a></li>
+          <li><a href="/furniteo/materiaux.html">Matières</a></li>
+          <li><a href="/furniteo/page-showrooms.html">Showrooms</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="Service client">
+        <h2>Service client</h2>
+        <ul>
+          <li><a href="/furniteo/page-livraison.html">Livraison</a></li>
+          <li><a href="/furniteo/page-entretien.html">Guide d'entretien</a></li>
+          <li><a href="/furniteo/contact.html">Contact</a></li>
+          <li><a href="/furniteo/suivi.html">Suivre ma commande</a></li>
+          <li><a href="/furniteo/page-retours.html">Retours et échanges</a></li>
+          <li><a href="/furniteo/page-faq.html">Questions fréquentes</a></li>
+          <li><a href="/furniteo/compte/connexion.html">Mon compte</a></li>
+        </ul>
+      </nav>
+      <div class="pied__col">
+        <h2>Copenhague</h2>
+        <address>Frederiksgade 7<br>1265 København K<br>Lun–sam · 10h–18h</address>
+      </div>
+    </div>
+    <p class="pied__geant" aria-hidden="true">furniteo</p>
+    <div class="pied__bas">
+      <span>© 2026 furniteo · Projet de test, aucun paiement réel</span>
+      <ul>
+        <li><a href="/furniteo/page-confidentialite.html">Confidentialité</a></li>
+        <li><a href="/furniteo/page-cgv.html">Conditions</a></li>
+        <li><a href="/furniteo/page-accessibilite.html">Accessibilité</a></li>
+        <li><span>FR / EUR</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

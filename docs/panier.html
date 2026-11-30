@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier · furniteo</title>
+  <meta name="description" content="Mobilier présent, jamais bruyant. Dessiné à Copenhague, fabriqué lentement par des ateliers européens.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Toutes les feuilles de style du site, regroupées et compressées (voir assets/paquet.php) -->
+  <link rel="stylesheet" href="/furniteo/assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='600' fill='%23f2efe8' text-anchor='middle'>f</text></svg>">
+  <script nonce="OdZ8Z0zYY5ZvUSlvjpmOYA==">
+    // ?capture : rendu figé pour les captures d'écran (vidéo de présentation) : ni intro, ni apparitions.
+    var captureEcran = /[?&]capture\b/.test(location.search);
+    // Le JavaScript est disponible : les effets d'apparition peuvent masquer les éléments au départ.
+    if (!captureEcran) document.documentElement.classList.add('js');
+    else document.addEventListener('DOMContentLoaded', function () {
+      // En capture, toutes les images se chargent tout de suite (pas de chargement différé)
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+    // Intro du logo : une seule fois par session, jamais si l'utilisateur limite les animations.
+    // Posé avant l'affichage pour éviter de voir le site une fraction de seconde.
+    try {
+      if (!captureEcran && !sessionStorage.getItem('furniteo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('avec-intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/furniteo/assets/site.js" defer></script>
+  <script src="/furniteo/assets/demo/donnees.js" defer></script>
+  <script src="/furniteo/assets/demo/demo.js" defer></script>
+</head>
+<body class="" data-base="/furniteo/" data-csrf="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">
+<div class="demo-bandeau" role="note" style="background:#111110;color:#f2efe8;font:500 12.5px/1.4 Inter,sans-serif;text-align:center;padding:.5rem 1rem">Version de démonstration : les commandes et les comptes ne sont pas réels, tout reste dans ton navigateur.</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <button class="intro__passer" type="button" tabindex="-1">Passer</button>
+</div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="conteneur topbar__inner">
+    <span>Édition 04 — Automne / Hiver 2026</span>
+    <span class="topbar__centre">−10 % sur ta première commande avec le code <strong>BIENVENUE10</strong></span>
+    <span class="topbar__droite"><a href="/furniteo/suivi.html">Suivre ma commande</a> · Livraison offerte en Europe</span>
+  </div>
+</div>
+
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <button class="entete__burger icone-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu>
+      <svg class="icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Ouvrir le menu</span>
+    </button>
+
+    <a class="logo" href="/furniteo/">furniteo</a>
+
+    <nav class="nav" id="nav-principale" aria-label="Catégories">
+      <ul>
+                  <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+                  <li><a href="/furniteo/collections.html">Collections</a></li>
+                <li class="nav__mobile-only"><a href="/furniteo/favoris.html">Favoris</a></li>
+        <li class="nav__mobile-only"><a href="/furniteo/compte/connexion.html">Se connecter</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__actions">
+      <a class="icone-btn" href="/furniteo/boutique.html#recherche" data-ouvrir-recherche aria-controls="panneau-recherche" aria-expanded="false">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/compte/connexion.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="sr">Se connecter</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/favoris.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span class="sr">Favoris</span>
+      </a>
+      <a class="icone-btn panier-lien" href="/furniteo/panier.html" aria-current="page">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>        <span class="panier-lien__nb" data-panier-nb>15</span>
+        <span class="sr">article(s) dans le panier</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recherche" id="panneau-recherche" hidden>
+    <form class="conteneur recherche__form" action="/furniteo/boutique.html" method="get" role="search">
+      <label class="sr" for="recherche-q">Rechercher un produit</label>
+      <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>      <input id="recherche-q" name="q" type="search" placeholder="Rechercher une pièce, une matière…" autocomplete="off"
+             aria-autocomplete="list" aria-controls="recherche-suggestions" data-recherche>
+      <button class="icone-btn" type="button" data-fermer-recherche><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer la recherche</span></button>
+    </form>
+    <div class="conteneur">
+      <ul class="recherche__suggestions" id="recherche-suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+      <p class="recherche__etat" role="status" aria-live="polite" data-recherche-etat></p>
+    </div>
+  </div>
+</header>
+
+<div class="tiroir-fond" data-tiroir-fond hidden></div>
+<aside class="tiroir" id="mini-panier" aria-labelledby="mini-panier-titre" role="dialog" aria-modal="true" hidden data-tiroir>
+  <div class="tiroir__tete">
+    <h2 id="mini-panier-titre">Ton panier</h2>
+    <button class="icone-btn" type="button" data-fermer-tiroir><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer le panier</span></button>
+  </div>
+  <div class="tiroir__corps" data-tiroir-corps aria-live="polite"></div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="contenu" tabindex="-1">
+
+<div class="page-tete">
+  <div class="conteneur">
+    <h1>Panier</h1>
+    <ol class="etapes" aria-label="Étapes de la commande">
+      <li aria-current="step"><b>1</b> Panier</li>
+      <li><b>2</b> Livraison</li>
+      <li><b>3</b> Confirmation</li>
+    </ol>
+  </div>
+</div>
+
+<div class="conteneur">
+  </div>
+
+  <div class="conteneur panier">
+    <section aria-labelledby="articles-titre">
+      <h2 class="sr" id="articles-titre">Articles</h2>
+      <ul class="lignes">
+                  <li class="ligne">
+            <a href="/furniteo/produit-arc-banquette.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/arc-bench.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-arc-banquette.html">Arc Banquette</a></h2>
+              <p class="ligne__meta">Bouclé ivoire · VLR 029</p>
+              <p class="ligne__meta">2 100 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="7">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Arc Banquette</span></button>
+                    <label class="sr" for="qte-7">Quantité de Arc Banquette</label>
+                    <input id="qte-7" name="quantite" type="number" min="1" max="6" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Arc Banquette</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="7">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Arc Banquette du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="7">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Arc Banquette</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">2 100 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-raku-lampadaire.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/raku-floor-lamp.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-raku-lampadaire.html">Raku Lampadaire</a></h2>
+              <p class="ligne__meta">Bronze et albâtre · VLR 017</p>
+              <p class="ligne__meta">1 250 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="6">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Raku Lampadaire</span></button>
+                    <label class="sr" for="qte-6">Quantité de Raku Lampadaire</label>
+                    <input id="qte-6" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Raku Lampadaire</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="6">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Raku Lampadaire du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="6">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Raku Lampadaire</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">1 250 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-fold-table-de-repas.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/fold-dining-table.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-fold-table-de-repas.html">Fold Table de repas</a></h2>
+              <p class="ligne__meta">Pierre de lave · VLR 034</p>
+              <p class="ligne__meta">4 400 € l'unité · plus que 3 en stock</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="5">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Fold Table de repas</span></button>
+                    <label class="sr" for="qte-5">Quantité de Fold Table de repas</label>
+                    <input id="qte-5" name="quantite" type="number" min="1" max="3" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Fold Table de repas</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="5">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Fold Table de repas du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="5">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Fold Table de repas</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">4 400 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-solace-fauteuil-lounge.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/solace-lounge-chair.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-solace-fauteuil-lounge.html">Solace Fauteuil lounge</a></h2>
+              <p class="ligne__meta">Cuir cognac · VLR 021</p>
+              <p class="ligne__meta">2 950 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="4">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Solace Fauteuil lounge</span></button>
+                    <label class="sr" for="qte-4">Quantité de Solace Fauteuil lounge</label>
+                    <input id="qte-4" name="quantite" type="number" min="1" max="8" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Solace Fauteuil lounge</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="4">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Solace Fauteuil lounge du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="4">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Solace Fauteuil lounge</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">2 950 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-ruban-tabouret-haut.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/ruban-tabouret.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-ruban-tabouret-haut.html">Ruban Tabouret haut</a></h2>
+              <p class="ligne__meta">Chêne cintré · VLR 053</p>
+              <p class="ligne__meta">690 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="16">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Ruban Tabouret haut</span></button>
+                    <label class="sr" for="qte-16">Quantité de Ruban Tabouret haut</label>
+                    <input id="qte-16" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Ruban Tabouret haut</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="16">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Ruban Tabouret haut du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="16">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Ruban Tabouret haut</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">690 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-ondine-vase.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/vase-ondine.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-ondine-vase.html">Ondine Vase</a></h2>
+              <p class="ligne__meta">Grès sable · VLR 061</p>
+              <p class="ligne__meta">160 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="15">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Ondine Vase</span></button>
+                    <label class="sr" for="qte-15">Quantité de Ondine Vase</label>
+                    <input id="qte-15" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Ondine Vase</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="15">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Ondine Vase du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="15">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Ondine Vase</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">160 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-lune-suspension.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/suspension-lune.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-lune-suspension.html">Lune Suspension</a></h2>
+              <p class="ligne__meta">Papier washi · VLR 019</p>
+              <p class="ligne__meta">480 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="14">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Lune Suspension</span></button>
+                    <label class="sr" for="qte-14">Quantité de Lune Suspension</label>
+                    <input id="qte-14" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Lune Suspension</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="14">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Lune Suspension du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="14">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Lune Suspension</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">480 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-colonne-table-appoint.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/table-colonne.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-colonne-table-appoint.html">Colonne Table d&#039;appoint</a></h2>
+              <p class="ligne__meta">Travertin · VLR 038</p>
+              <p class="ligne__meta">690 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="13">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Colonne Table d&#039;appoint</span></button>
+                    <label class="sr" for="qte-13">Quantité de Colonne Table d&#039;appoint</label>
+                    <input id="qte-13" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Colonne Table d&#039;appoint</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="13">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Colonne Table d&#039;appoint du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="13">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Colonne Table d&#039;appoint</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">690 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-ovale-table-de-repas.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/table-ovale.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-ovale-table-de-repas.html">Ovale Table de repas</a></h2>
+              <p class="ligne__meta">Noyer massif · VLR 036</p>
+              <p class="ligne__meta">5 200 € l'unité · plus que 2 en stock</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="12">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Ovale Table de repas</span></button>
+                    <label class="sr" for="qte-12">Quantité de Ovale Table de repas</label>
+                    <input id="qte-12" name="quantite" type="number" min="1" max="2" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Ovale Table de repas</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="12">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Ovale Table de repas du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="12">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Ovale Table de repas</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">5 200 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-linea-chaise.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/linea-chair.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-linea-chaise.html">Línea Chaise</a></h2>
+              <p class="ligne__meta">Édition de lancement · 2026 · VLR 050</p>
+              <p class="ligne__meta">1 180 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="11">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Línea Chaise</span></button>
+                    <label class="sr" for="qte-11">Quantité de Línea Chaise</label>
+                    <input id="qte-11" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Línea Chaise</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="11">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Línea Chaise du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="11">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Línea Chaise</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">1 180 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-papillon-tabouret.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/papillon-tabouret.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-papillon-tabouret.html">Papillon Tabouret</a></h2>
+              <p class="ligne__meta">Chêne cintré · VLR 052</p>
+              <p class="ligne__meta">520 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="10">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Papillon Tabouret</span></button>
+                    <label class="sr" for="qte-10">Quantité de Papillon Tabouret</label>
+                    <input id="qte-10" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Papillon Tabouret</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="10">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Papillon Tabouret du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="10">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Papillon Tabouret</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">520 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-pebble-fauteuil.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/fauteuil-pebble.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-pebble-fauteuil.html">Pebble Fauteuil</a></h2>
+              <p class="ligne__meta">Bouclé écru · VLR 044</p>
+              <p class="ligne__meta">1 890 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="9">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Pebble Fauteuil</span></button>
+                    <label class="sr" for="qte-9">Quantité de Pebble Fauteuil</label>
+                    <input id="qte-9" name="quantite" type="number" min="1" max="9" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Pebble Fauteuil</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="9">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Pebble Fauteuil du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="9">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Pebble Fauteuil</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">1 890 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-serein-canape-cuir.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/canape-serein.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-serein-canape-cuir.html">Serein Canapé trois places</a></h2>
+              <p class="ligne__meta">Cuir végétal · VLR 040</p>
+              <p class="ligne__meta">7 900 € l'unité · plus que 2 en stock</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="8">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Serein Canapé trois places</span></button>
+                    <label class="sr" for="qte-8">Quantité de Serein Canapé trois places</label>
+                    <input id="qte-8" name="quantite" type="number" min="1" max="2" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Serein Canapé trois places</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="8">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Serein Canapé trois places du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="8">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Serein Canapé trois places</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">7 900 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-arc-no-02-canape-modulable.html" tabindex="-1" aria-hidden="true"><img src="/furniteo/assets/img/hero-arc-sofa.webp" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-arc-no-02-canape-modulable.html">Arc No. 02 Canapé modulable</a></h2>
+              <p class="ligne__meta">Dune bouclé · VLR 002</p>
+              <p class="ligne__meta">6 800 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="3">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Arc No. 02 Canapé modulable</span></button>
+                    <label class="sr" for="qte-3">Quantité de Arc No. 02 Canapé modulable</label>
+                    <input id="qte-3" name="quantite" type="number" min="1" max="4" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Arc No. 02 Canapé modulable</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="3">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Arc No. 02 Canapé modulable du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="3">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Arc No. 02 Canapé modulable</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">6 800 €</p>
+          </li>
+                  <li class="ligne">
+            <a href="/furniteo/produit-artifort-ribbon-pierre-paulin.html" tabindex="-1" aria-hidden="true"><img src="https://www.uber-modern.com/4702-um_product_detail/artifort-pierre-paulin-rdi-ribbon.jpg" alt="" width="110" height="138" loading="lazy" decoding="async"></a>
+            <div>
+              <h2><a href="/furniteo/produit-artifort-ribbon-pierre-paulin.html">Artifort Ribbon Pierre Paulin</a></h2>
+              <p class="ligne__meta">Pierre Paulin pour Artifort</p>
+              <p class="ligne__meta">6 600 € l'unité</p>
+              <div class="ligne__actions">
+                <form action="/furniteo/actions/panier.html" method="post" data-auto>
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="modifier">
+                  <input type="hidden" name="produit_id" value="2">
+                  <div class="quantite quantite--petite">
+                    <button type="button" data-qte="-1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span class="sr">Diminuer la quantité de Artifort Ribbon Pierre Paulin</span></button>
+                    <label class="sr" for="qte-2">Quantité de Artifort Ribbon Pierre Paulin</label>
+                    <input id="qte-2" name="quantite" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" data-qte="1"><svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Augmenter la quantité de Artifort Ribbon Pierre Paulin</span></button>
+                  </div>
+                  <noscript><button class="lien-discret" type="submit">Mettre à jour</button></noscript>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="retirer">
+                  <input type="hidden" name="produit_id" value="2">
+                  <button class="lien-discret" type="submit">Retirer<span class="sr"> Artifort Ribbon Pierre Paulin du panier</span></button>
+                </form>
+                <form action="/furniteo/actions/panier.html" method="post">
+                  <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">                  <input type="hidden" name="action" value="plus_tard">
+                  <input type="hidden" name="produit_id" value="2">
+                  <button class="lien-discret" type="submit">Garder pour plus tard<span class="sr"> : Artifort Ribbon Pierre Paulin</span></button>
+                </form>
+              </div>
+            </div>
+            <p class="ligne__prix">6 600 €</p>
+          </li>
+              </ul>
+      <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:1.25rem;flex-wrap:wrap">
+        <a class="lien-fleche" href="/furniteo/boutique.html"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg> Continuer mes achats</a>
+        <form action="/furniteo/actions/panier.html" method="post" data-confirm="Vider tout le panier ?">
+          <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">          <input type="hidden" name="action" value="vider">
+          <button class="lien-discret" type="submit">Vider le panier</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="recap" aria-labelledby="recap-titre">
+      <h2 id="recap-titre">Récapitulatif</h2>
+      <dl>
+        <div><dt>Sous-total (15 articles)</dt><dd>42 810 €</dd></div>
+                <div><dt>Livraison</dt><dd>Offerte</dd></div>
+        <div class="recap__total"><dt>Total TTC</dt><dd>42 810 €</dd></div>
+      </dl>
+              <form class="promo-form" action="/furniteo/actions/panier.html" method="post">
+          <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">          <input type="hidden" name="action" value="code">
+          <input type="hidden" name="retour" value="panier.php">
+          <label class="sr" for="code-promo">Code promo</label>
+          <input id="code-promo" name="code" placeholder="Code promo" autocomplete="off" maxlength="30">
+          <button class="btn btn--contour btn--petit" type="submit">Appliquer</button>
+        </form>
+              
+      <a class="btn btn--plein" href="/furniteo/commande.html">Passer commande <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+      <p class="recap__note">Option livraison en pièce avec installation à l'étape suivante. Projet de test : aucun paiement ne sera demandé.</p>
+      <ul class="reassurance">
+        <li><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg> Livraison offerte partout en Europe</li>
+        <li><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></svg> 30 jours pour changer d'avis</li>
+        <li><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2Z"/></svg> Garantie 10 ans sur la structure</li>
+      </ul>
+
+    </aside>
+  </div>
+
+
+</main>
+
+<section class="newsletter" aria-labelledby="newsletter-titre">
+  <div class="newsletter__img">
+    <img src="/furniteo/assets/img/newsletter-chair.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+  </div>
+  <div class="newsletter__corps">
+    <p class="surtitre">furniteo Notes · Lettres occasionnelles</p>
+    <h2 class="titre-xl" id="newsletter-titre">Objets nouveaux, techniques anciennes, pièces réfléchies.</h2>
+    <form class="newsletter__form" action="/furniteo/newsletter.html" method="post" data-newsletter>
+      <input type="hidden" name="csrf" value="ac60ebb7b222a33e1c6d902863b74bbbe4cb17c2f79cb35d22079d97cec92f68">      <input type="hidden" name="retour" value="panier.php">
+      <label class="sr" for="newsletter-email">Adresse e-mail</label>
+      <input id="newsletter-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      <button type="submit">S'inscrire <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+    </form>
+        <p class="newsletter__mention">En vous inscrivant, vous acceptez notre <a href="/furniteo/page-confidentialite.html">politique de confidentialité</a>. Désinscription à tout moment.</p>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="/furniteo/">furniteo</a>
+        <p>Du mobilier durable pour des espaces réfléchis. Dessiné à Copenhague, fabriqué partout en Europe.</p>
+        <ul class="pied__social">
+          <li><a class="icone-btn icone-btn--rond" href="https://www.instagram.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://x.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span class="sr">X</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://www.linkedin.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v9M5 6v.5M10 19v-9M10 14c0-2.5 1.5-4 3.5-4S17 11.5 17 14v5"/></svg><span class="sr">LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="pied__col" aria-label="Collection">
+        <h2>Collection</h2>
+        <ul>
+          <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+          <li><a href="/furniteo/collections.html">Collections</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="La maison">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="/furniteo/page-histoire.html">Notre histoire</a></li>
+          <li><a href="/furniteo/designer-philippe-starck.html">Designers</a></li>
+          <li><a href="/furniteo/materiaux.html">Matières</a></li>
+          <li><a href="/furniteo/page-showrooms.html">Showrooms</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="Service client">
+        <h2>Service client</h2>
+        <ul>
+          <li><a href="/furniteo/page-livraison.html">Livraison</a></li>
+          <li><a href="/furniteo/page-entretien.html">Guide d'entretien</a></li>
+          <li><a href="/furniteo/contact.html">Contact</a></li>
+          <li><a href="/furniteo/suivi.html">Suivre ma commande</a></li>
+          <li><a href="/furniteo/page-retours.html">Retours et échanges</a></li>
+          <li><a href="/furniteo/page-faq.html">Questions fréquentes</a></li>
+          <li><a href="/furniteo/compte/connexion.html">Mon compte</a></li>
+        </ul>
+      </nav>
+      <div class="pied__col">
+        <h2>Copenhague</h2>
+        <address>Frederiksgade 7<br>1265 København K<br>Lun–sam · 10h–18h</address>
+      </div>
+    </div>
+    <p class="pied__geant" aria-hidden="true">furniteo</p>
+    <div class="pied__bas">
+      <span>© 2026 furniteo · Projet de test, aucun paiement réel</span>
+      <ul>
+        <li><a href="/furniteo/page-confidentialite.html">Confidentialité</a></li>
+        <li><a href="/furniteo/page-cgv.html">Conditions</a></li>
+        <li><a href="/furniteo/page-accessibilite.html">Accessibilité</a></li>
+        <li><span>FR / EUR</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# L'administration n'est accessible que depuis cet ordinateur (pas depuis le Wi-Fi ou Internet).
+# Pour l'ouvrir à une autre machine de confiance : ajouter « Require ip 192.168.x.y ».
+Require local

@@ -1,0 +1,6 @@
+Options -Indexes
+# Les fichiers téléversés ne sont jamais exécutés comme du code
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh|html?)$">
+  Require all denied
+</FilesMatch>
+php_flag engine off

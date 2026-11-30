@@ -1,0 +1,61 @@
+/* =========================================================
+   Typographie à fort contraste : titres en gras, encre pure,
+   approche resserrée. Chargée en dernier.
+   ========================================================= */
+:root {
+  --encre-titre: #111110;
+}
+
+/* Grands titres : l'œil doit s'arrêter dessus */
+h1, h2,
+.titre-xl, .titre-l, .titre-m,
+.page-tete h1, .fiche__infos h1, .auth__form h1, .confirmation h1,
+.heros-page__carte h1, .designer-heros__titre h1,
+.histoire__titre h2, .matieres__corps h2, .portrait__texte h2 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--encre-titre);
+  text-wrap: balance;
+}
+
+/* Logo géant du héros et du pied de page */
+.heros__marque { font-weight: 700; letter-spacing: -0.065em; color: var(--encre-titre); }
+.pied__geant { font-weight: 700; letter-spacing: -0.06em; }
+.logo { font-weight: 700; letter-spacing: -0.04em; }
+
+/* Le manifeste reste une phrase, mais plus affirmée */
+.manifeste__phrase { font-weight: 600; letter-spacing: -0.035em; color: var(--encre-titre); text-wrap: balance; }
+.intro-editoriale p.grand { font-weight: 600; letter-spacing: -0.03em; color: var(--encre-titre); }
+
+/* L'histoire de collection : majuscules très denses */
+.histoire__titre h2 { font-weight: 700; letter-spacing: -0.03em; }
+
+/* Titres sur fond sombre ou sur photo : restent clairs */
+.section--encre h2, .section--encre .titre-l, .matieres__corps h2,
+.heros-page__carte h1, .newsletter .titre-xl { color: inherit; }
+.section--encre h2, .matieres__corps h2 { color: var(--sable); }
+.heros-page__carte h1 { color: var(--papier); }
+
+/* Titres secondaires et libellés forts */
+h3, .carte-matiere h3, .vide h2, .recap h2, .bloc > h2, .tiroir__tete h2,
+.histoire__cote h3, .contact__infos h2, .admin__carte-tete h2, .ensemble__total h3,
+.banniere-collection h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.carte__nom { font-weight: 600; letter-spacing: -0.015em; }
+.faq summary { font-weight: 600; letter-spacing: -0.015em; }
+.liste-matieres strong, .frise strong, .etapes-fabrication strong, .tuile__texte strong,
+.carte-collection__texte strong { font-weight: 700; letter-spacing: -0.03em; }
+.frise b { font-weight: 700; }
+
+/* Chiffres clés */
+.chiffres dt, .stats dt, .engagements strong, .kpi strong, .fiche__prix {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--encre-titre);
+}
+.section--encre .chiffres dt { color: inherit; }
+
+/* Surtitres un peu plus présents pour encadrer les titres */
+.surtitre { font-weight: 700; letter-spacing: .06em; }

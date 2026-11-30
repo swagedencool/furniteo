@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charte des matières · furniteo</title>
+  <meta name="description" content="Bois FSC, pierre traçable, bouclé, cuir végétal : l&#039;origine et l&#039;entretien de chaque matière furniteo.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Toutes les feuilles de style du site, regroupées et compressées (voir assets/paquet.php) -->
+  <link rel="stylesheet" href="/furniteo/assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='600' fill='%23f2efe8' text-anchor='middle'>f</text></svg>">
+  <script nonce="GRt/n3D0Qj07WVewOK6GBw==">
+    // ?capture : rendu figé pour les captures d'écran (vidéo de présentation) : ni intro, ni apparitions.
+    var captureEcran = /[?&]capture\b/.test(location.search);
+    // Le JavaScript est disponible : les effets d'apparition peuvent masquer les éléments au départ.
+    if (!captureEcran) document.documentElement.classList.add('js');
+    else document.addEventListener('DOMContentLoaded', function () {
+      // En capture, toutes les images se chargent tout de suite (pas de chargement différé)
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+    // Intro du logo : une seule fois par session, jamais si l'utilisateur limite les animations.
+    // Posé avant l'affichage pour éviter de voir le site une fraction de seconde.
+    try {
+      if (!captureEcran && !sessionStorage.getItem('furniteo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('avec-intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/furniteo/assets/site.js" defer></script>
+  <script src="/furniteo/assets/demo/donnees.js" defer></script>
+  <script src="/furniteo/assets/demo/demo.js" defer></script>
+</head>
+<body class="" data-base="/furniteo/" data-csrf="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">
+<div class="demo-bandeau" role="note" style="background:#111110;color:#f2efe8;font:500 12.5px/1.4 Inter,sans-serif;text-align:center;padding:.5rem 1rem">Version de démonstration : les commandes et les comptes ne sont pas réels, tout reste dans ton navigateur.</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <button class="intro__passer" type="button" tabindex="-1">Passer</button>
+</div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="conteneur topbar__inner">
+    <span>Édition 04 — Automne / Hiver 2026</span>
+    <span class="topbar__centre">−10 % sur ta première commande avec le code <strong>BIENVENUE10</strong></span>
+    <span class="topbar__droite"><a href="/furniteo/suivi.html">Suivre ma commande</a> · Livraison offerte en Europe</span>
+  </div>
+</div>
+
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <button class="entete__burger icone-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu>
+      <svg class="icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Ouvrir le menu</span>
+    </button>
+
+    <a class="logo" href="/furniteo/">furniteo</a>
+
+    <nav class="nav" id="nav-principale" aria-label="Catégories">
+      <ul>
+                  <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+                  <li><a href="/furniteo/collections.html">Collections</a></li>
+                <li class="nav__mobile-only"><a href="/furniteo/favoris.html">Favoris</a></li>
+        <li class="nav__mobile-only"><a href="/furniteo/compte/connexion.html">Se connecter</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__actions">
+      <a class="icone-btn" href="/furniteo/boutique.html#recherche" data-ouvrir-recherche aria-controls="panneau-recherche" aria-expanded="false">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/compte/connexion.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="sr">Se connecter</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/favoris.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span class="sr">Favoris</span>
+      </a>
+      <a class="icone-btn panier-lien" href="/furniteo/panier.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>        <span class="panier-lien__nb" data-panier-nb>0</span>
+        <span class="sr">article(s) dans le panier</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recherche" id="panneau-recherche" hidden>
+    <form class="conteneur recherche__form" action="/furniteo/boutique.html" method="get" role="search">
+      <label class="sr" for="recherche-q">Rechercher un produit</label>
+      <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>      <input id="recherche-q" name="q" type="search" placeholder="Rechercher une pièce, une matière…" autocomplete="off"
+             aria-autocomplete="list" aria-controls="recherche-suggestions" data-recherche>
+      <button class="icone-btn" type="button" data-fermer-recherche><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer la recherche</span></button>
+    </form>
+    <div class="conteneur">
+      <ul class="recherche__suggestions" id="recherche-suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+      <p class="recherche__etat" role="status" aria-live="polite" data-recherche-etat></p>
+    </div>
+  </div>
+</header>
+
+<div class="tiroir-fond" data-tiroir-fond hidden></div>
+<aside class="tiroir" id="mini-panier" aria-labelledby="mini-panier-titre" role="dialog" aria-modal="true" hidden data-tiroir>
+  <div class="tiroir__tete">
+    <h2 id="mini-panier-titre">Ton panier</h2>
+    <button class="icone-btn" type="button" data-fermer-tiroir><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer le panier</span></button>
+  </div>
+  <div class="tiroir__corps" data-tiroir-corps aria-live="polite"></div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="contenu" tabindex="-1">
+
+<header class="heros-page">
+  <img src="/furniteo/assets/img/atelier.webp" alt="" width="848" height="1264" fetchpriority="high" style="object-position:center 35%">
+  <div class="heros-page__carte">
+    <ol class="fil" aria-label="Fil d'Ariane"><li><a href="/furniteo/">Accueil</a></li><li aria-current="page">Matières</li></ol>
+    <h1>Rien de caché.<br>Rien de précipité.</h1>
+    <p>Notre charte des matières : d'où vient chaque bois, chaque pierre, chaque fil, qui les travaille, et comment les faire durer.</p>
+  </div>
+</header>
+
+<dl class="engagements">
+  <div class="verre"><dt><strong>100 %</strong></dt><dd><span>des bois certifiés FSC</span></dd></div>
+  <div class="verre"><dt><strong>300 km</strong></dt><dd><span>rayon maximal entre carrière et atelier</span></dd></div>
+  <div class="verre"><dt><strong>0</strong></dt><dd><span>teinture imitant une autre essence</span></dd></div>
+  <div class="verre"><dt><strong>10 ans</strong></dt><dd><span>de pièces détachées garanties</span></dd></div>
+</dl>
+
+<section class="section" aria-labelledby="matieres-titre">
+  <div class="conteneur">
+    <div class="tete-section"><p class="surtitre">Nos matières</p><span class="tete-section__num">/ 01</span></div>
+    <div class="section__intro">
+      <h2 class="titre-l" id="matieres-titre">Choisies pour le toucher, l'usure et la réparation.</h2>
+      <p class="texte-doux texte-petit" style="max-width:24em">Six familles de matières, toutes tracées jusqu'à leur origine.</p>
+    </div>
+    <div class="grille-matieres">
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/matiere-bois.webp" alt="" width="1024" height="512" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Chêne et noyer FSC</h3>
+            <p>Des bois certifiés FSC, sélectionnés planche par planche pour leur veinage. Jamais teintés pour imiter une autre essence : un chêne reste un chêne.</p>
+            <dl><dt>Origine</dt><dd>Forêts gérées, France et Slovénie</dd><dt>Atelier</dt><dd>Cantù, Italie</dd><dt>Finition</dt><dd>Huile naturelle, sans solvant</dd><dt>Durée de vie</dt><dd>Plusieurs générations</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=ch%C3%AAne">Voir les pièces<span class="sr"> en Chêne et noyer FSC</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/matiere-pierre.webp" alt="" width="593" height="505" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Pierre de lave et travertin</h3>
+            <p>Extraites en Europe à moins de 300 km de l&#039;atelier qui les façonne. Adoucies plutôt que polies, pour garder la texture et la lumière naturelle de la pierre.</p>
+            <dl><dt>Origine</dt><dd>Auvergne (lave), Toscane (travertin)</dd><dt>Atelier</dt><dd>Carrare, Italie</dd><dt>Finition</dt><dd>Adoucie, hydrofuge minéral</dd><dt>Durée de vie</dt><dd>Illimitée</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=pierre">Voir les pièces<span class="sr"> en Pierre de lave et travertin</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/matiere-boucle.webp" alt="" width="632" height="551" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Bouclé et laine</h3>
+            <p>Un bouclé dense, tissé à partir de laines européennes non mulesées. Il résiste au boulochage et se patine avec douceur.</p>
+            <dl><dt>Origine</dt><dd>Laine portugaise et néo-zélandaise</dd><dt>Atelier</dt><dd>Guimarães, Portugal</dd><dt>Résistance</dt><dd>60 000 tours Martindale</dd><dt>Entretien</dt><dd>Housses déhoussables</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=boucl%C3%A9">Voir les pièces<span class="sr"> en Bouclé et laine</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/matiere-cuir.webp" alt="" width="410" height="328" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Cuir tanné végétal</h3>
+            <p>Des peaux pleine fleur, sous-produits de l&#039;élevage alimentaire, tannées aux extraits d&#039;écorce. Sans chrome, elles se patinent au lieu de s&#039;user.</p>
+            <dl><dt>Origine</dt><dd>Toscane, Italie</dd><dt>Tannage</dt><dd>Végétal, 40 jours en fosse</dd><dt>Certification</dt><dd>Leather Working Group</dd><dt>Entretien</dt><dd>Baume nourrissant 2 fois/an</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=cuir">Voir les pièces<span class="sr"> en Cuir tanné végétal</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/raku-floor-lamp.webp" alt="" width="848" height="1264" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Bronze coulé à la main</h3>
+            <p>Coulé à la cire perdue puis patiné à la main. Chaque pièce porte la trace de son moule et ne ressemble à aucune autre.</p>
+            <dl><dt>Origine</dt><dd>Bronze recyclé à 85 %</dd><dt>Fonderie</dt><dd>Pietrasanta, Italie</dd><dt>Technique</dt><dd>Cire perdue</dd><dt>Finition</dt><dd>Patine brune à chaud</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=bronze">Voir les pièces<span class="sr"> en Bronze coulé à la main</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="carte-matiere verre">
+          <img src="/furniteo/assets/img/suspension-lune.webp" alt="" width="1264" height="848" loading="lazy" decoding="async">
+          <div class="carte-matiere__corps">
+            <h3>Papier washi et bambou</h3>
+            <p>Un papier de fibres de mûrier tendu sur une structure de bambou. Il diffuse une lumière chaude, jamais éblouissante.</p>
+            <dl><dt>Origine</dt><dd>Gifu, Japon</dd><dt>Atelier</dt><dd>Artisans papetiers</dd><dt>Ampoule</dt><dd>LED E27, 2 700 K</dd><dt>Entretien</dt><dd>Plumeau doux uniquement</dd></dl>
+            <a class="lien-fleche" href="/furniteo/boutique.html?q=washi">Voir les pièces<span class="sr"> en Papier washi et bambou</span> <svg class="icone" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+          </div>
+  </div>
+</section>
+
+<section class="section section--sable" aria-labelledby="fabrication-titre">
+  <div class="conteneur">
+    <div class="tete-section"><p class="surtitre">Fabrication</p><span class="tete-section__num">/ 02</span></div>
+    <h2 class="titre-l" id="fabrication-titre" style="margin-bottom:2rem">Cinq étapes, aucune raccourcie.</h2>
+    <ol class="etapes-fabrication">
+      <li class="verre"><strong>Sélection</strong><span>Chaque lot de matière est choisi sur place, jamais sur catalogue.</span></li><li class="verre"><strong>Façonnage</strong><span>Les gestes difficiles restent manuels : cintrage, taille, couture.</span></li><li class="verre"><strong>Finition</strong><span>Huiles, cires et patines naturelles, sans vernis plastique.</span></li><li class="verre"><strong>Contrôle</strong><span>Chaque pièce est inspectée et signée par l&#039;artisan qui l&#039;a terminée.</span></li><li class="verre"><strong>Suivi</strong><span>Pièces détachées et réparations garanties pendant au moins dix ans.</span></li>    </ol>
+  </div>
+</section>
+
+<section class="section section--encre" aria-labelledby="ateliers-titre">
+  <div class="conteneur faq">
+    <div>
+      <div class="tete-section"><p class="surtitre">Traçabilité</p><span class="tete-section__num" style="color:var(--gris-clair)">/ 03</span></div>
+      <h2 class="titre-l" id="ateliers-titre">Nos ateliers partenaires.</h2>
+      <p style="color:#cfccc2;margin-top:1.25rem;max-width:30em">Chaque fiche produit indique l'atelier qui fabrique la pièce. Nous visitons chacun d'eux au moins deux fois par an.</p>
+      <ul class="labels">
+                  <li class="verre-sombre">FSC® bois certifiés</li>
+                  <li class="verre-sombre">Leather Working Group</li>
+                  <li class="verre-sombre">OEKO-TEX® Standard 100</li>
+                  <li class="verre-sombre">Conforme REACH</li>
+              </ul>
+    </div>
+    <div class="tableau-defile">
+      <table class="ateliers">
+        <caption class="sr">Ateliers partenaires</caption>
+        <thead><tr><th scope="col">Ville</th><th scope="col">Pays</th><th scope="col">Savoir-faire</th><th scope="col">Partenaire</th></tr></thead>
+        <tbody>
+          <tr><td>Cantù</td><td>Italie</td><td>Cintrage et menuiserie du bois massif</td><td>Depuis 2018</td></tr><tr><td>Carrare</td><td>Italie</td><td>Taille et adoucissage de la pierre</td><td>Depuis 2019</td></tr><tr><td>Pietrasanta</td><td>Italie</td><td>Fonderie d&#039;art, bronze à la cire perdue</td><td>Depuis 2021</td></tr><tr><td>Guimarães</td><td>Portugal</td><td>Tissage du bouclé et des laines</td><td>Depuis 2018</td></tr><tr><td>Santa Croce</td><td>Italie</td><td>Tannerie végétale</td><td>Depuis 2020</td></tr><tr><td>Copenhague</td><td>Danemark</td><td>Prototypes, contrôle qualité, réparations</td><td>Siège</td></tr>        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="entretien-titre">
+  <div class="conteneur faq">
+    <div class="faq__intro">
+      <p class="surtitre" style="margin-bottom:1rem">Entretien / 04</p>
+      <h2 class="titre-l" id="entretien-titre">Faire durer chaque pièce.</h2>
+      <p>Quelques gestes suffisent. Pour tout le reste, notre atelier de Copenhague répare et reconditionne.</p>
+      <a class="btn btn--contour" href="/furniteo/contact.html?sujet=retour" style="margin-top:1.5rem">Demander une réparation</a>
+    </div>
+    <div class="faq__liste">
+              <details open>
+          <summary><small>01</small><span>Bois massif</span><span class="si-ferme"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-ouvert"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span></summary>
+          <p>Dépoussiérer avec un chiffon sec. Nourrir à l&#039;huile naturelle une à deux fois par an. Essuyer immédiatement les liquides.</p>
+        </details>
+              <details>
+          <summary><small>02</small><span>Pierre</span><span class="si-ferme"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-ouvert"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span></summary>
+          <p>Un chiffon humide et un savon au pH neutre. Éviter le vinaigre, le citron et les produits acides.</p>
+        </details>
+              <details>
+          <summary><small>03</small><span>Bouclé et textiles</span><span class="si-ferme"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-ouvert"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span></summary>
+          <p>Aspirer avec une brosse douce chaque semaine. Tamponner les taches sans frotter. Housses lavables à 30 °C.</p>
+        </details>
+              <details>
+          <summary><small>04</small><span>Cuir</span><span class="si-ferme"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-ouvert"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span></summary>
+          <p>Épousseter, puis appliquer un baume nourrissant deux fois par an. Éloigner des sources de chaleur directe.</p>
+        </details>
+              <details>
+          <summary><small>05</small><span>Bronze</span><span class="si-ferme"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-ouvert"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span></summary>
+          <p>Un chiffon doux et sec. La patine évolue avec le temps : c&#039;est voulu.</p>
+        </details>
+          </div>
+  </div>
+</section>
+
+</main>
+
+<section class="newsletter" aria-labelledby="newsletter-titre">
+  <div class="newsletter__img">
+    <img src="/furniteo/assets/img/newsletter-chair.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+  </div>
+  <div class="newsletter__corps">
+    <p class="surtitre">furniteo Notes · Lettres occasionnelles</p>
+    <h2 class="titre-xl" id="newsletter-titre">Objets nouveaux, techniques anciennes, pièces réfléchies.</h2>
+    <form class="newsletter__form" action="/furniteo/newsletter.html" method="post" data-newsletter>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="retour" value="materiaux.php">
+      <label class="sr" for="newsletter-email">Adresse e-mail</label>
+      <input id="newsletter-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      <button type="submit">S'inscrire <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+    </form>
+        <p class="newsletter__mention">En vous inscrivant, vous acceptez notre <a href="/furniteo/page-confidentialite.html">politique de confidentialité</a>. Désinscription à tout moment.</p>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="/furniteo/">furniteo</a>
+        <p>Du mobilier durable pour des espaces réfléchis. Dessiné à Copenhague, fabriqué partout en Europe.</p>
+        <ul class="pied__social">
+          <li><a class="icone-btn icone-btn--rond" href="https://www.instagram.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://x.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span class="sr">X</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://www.linkedin.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v9M5 6v.5M10 19v-9M10 14c0-2.5 1.5-4 3.5-4S17 11.5 17 14v5"/></svg><span class="sr">LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="pied__col" aria-label="Collection">
+        <h2>Collection</h2>
+        <ul>
+          <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+          <li><a href="/furniteo/collections.html">Collections</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="La maison">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="/furniteo/page-histoire.html">Notre histoire</a></li>
+          <li><a href="/furniteo/designer-philippe-starck.html">Designers</a></li>
+          <li><a href="/furniteo/materiaux.html">Matières</a></li>
+          <li><a href="/furniteo/page-showrooms.html">Showrooms</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="Service client">
+        <h2>Service client</h2>
+        <ul>
+          <li><a href="/furniteo/page-livraison.html">Livraison</a></li>
+          <li><a href="/furniteo/page-entretien.html">Guide d'entretien</a></li>
+          <li><a href="/furniteo/contact.html">Contact</a></li>
+          <li><a href="/furniteo/suivi.html">Suivre ma commande</a></li>
+          <li><a href="/furniteo/page-retours.html">Retours et échanges</a></li>
+          <li><a href="/furniteo/page-faq.html">Questions fréquentes</a></li>
+          <li><a href="/furniteo/compte/connexion.html">Mon compte</a></li>
+        </ul>
+      </nav>
+      <div class="pied__col">
+        <h2>Copenhague</h2>
+        <address>Frederiksgade 7<br>1265 København K<br>Lun–sam · 10h–18h</address>
+      </div>
+    </div>
+    <p class="pied__geant" aria-hidden="true">furniteo</p>
+    <div class="pied__bas">
+      <span>© 2026 furniteo · Projet de test, aucun paiement réel</span>
+      <ul>
+        <li><a href="/furniteo/page-confidentialite.html">Confidentialité</a></li>
+        <li><a href="/furniteo/page-cgv.html">Conditions</a></li>
+        <li><a href="/furniteo/page-accessibilite.html">Accessibilité</a></li>
+        <li><span>FR / EUR</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

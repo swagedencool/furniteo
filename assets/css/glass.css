@@ -1,0 +1,189 @@
+/* =========================================================
+   GLASS DESIGN — surcouche chargée après style.css
+   (verre dépoli, reflets, profondeur)
+   ========================================================= */
+:root {
+  --rayon: 12px;
+  --rayon-l: 22px;
+  --verre: rgba(255, 255, 255, .42);
+  --verre-fort: rgba(255, 255, 255, .64);
+  --verre-sombre: rgba(22, 22, 20, .38);
+  --flou: blur(20px) saturate(170%);
+  --bord-verre: 1px solid rgba(255, 255, 255, .6);
+  --bord-verre-sombre: 1px solid rgba(255, 255, 255, .16);
+  --ombre-verre: 0 10px 40px rgba(70, 52, 32, .10), inset 0 1px 0 rgba(255, 255, 255, .7);
+  --ombre-verre-sombre: 0 10px 40px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+body {
+  background:
+    radial-gradient(1100px 700px at -10% -5%, rgba(214, 190, 160, .45), transparent 60%),
+    radial-gradient(900px 600px at 110% 15%, rgba(198, 170, 144, .35), transparent 55%),
+    radial-gradient(800px 700px at 40% 110%, rgba(232, 214, 190, .5), transparent 60%),
+    var(--papier);
+  background-attachment: fixed;
+}
+
+/* Utilitaires */
+.verre {
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre); box-shadow: var(--ombre-verre); border-radius: var(--rayon-l);
+}
+.verre-sombre {
+  background: var(--verre-sombre); color: var(--papier);
+  -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre-sombre); box-shadow: var(--ombre-verre-sombre); border-radius: var(--rayon-l);
+}
+
+/* En-tête en verre : le contenu défile dessous, flouté */
+.entete {
+  background: rgba(246, 243, 236, .55);
+  -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 1px 0 rgba(26, 26, 24, .06), 0 8px 30px rgba(70, 52, 32, .06);
+}
+.nav.est-ouvert { background: rgba(246, 243, 236, .9); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); }
+.recherche { background: transparent; border-top-color: rgba(255, 255, 255, .5); }
+.recherche__suggestions a { border-radius: var(--rayon); }
+.recherche__suggestions a:hover, .recherche__suggestions [aria-selected="true"] a { background: var(--verre-fort); box-shadow: var(--ombre-verre); }
+.recherche__suggestions img { border-radius: 8px; }
+
+/* Sections : fonds translucides pour laisser vivre le dégradé */
+.heros, .section--sable, .page-tete { background: rgba(242, 239, 232, .55); }
+.section--pierre { background: rgba(232, 226, 216, .6); }
+.page-tete { border-bottom: 1px solid rgba(255, 255, 255, .6); }
+
+/* Héros : légende en verre sombre */
+.heros__media { margin: 0 var(--marge); border-radius: var(--rayon-l); }
+.heros__legende { left: 1.25rem; right: 1.25rem; width: auto; max-width: none; padding: 0; }
+.heros__legende > a, .heros__compteur {
+  background: rgba(20, 20, 18, .26); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre-sombre); border-radius: 18px; padding: .9rem 1.2rem; box-shadow: var(--ombre-verre-sombre);
+}
+.heros__media::after { display: none; }
+
+/* Cartes produit */
+.carte__media { border-radius: 16px; }
+.badge {
+  top: .75rem; left: .75rem; padding: .35rem .6rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .6);
+}
+.badge--sombre { background: rgba(22, 22, 20, .55); color: var(--sable); border-color: rgba(255, 255, 255, .15); }
+.carte__favori { top: .6rem; right: .6rem; }
+.carte__favori .icone-btn, .carte__favori .icone-btn:hover {
+  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .6);
+}
+.carte__ajout .btn {
+  background: rgba(255, 255, 255, .55); color: var(--encre); border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--ombre-verre);
+}
+.carte__ajout .btn:hover { background: rgba(26, 26, 24, .8); color: var(--sable); }
+.carte__infos { padding-left: .25rem; padding-right: .25rem; }
+
+/* Images éditoriales arrondies */
+.histoire__grille > img, .histoire__cote img, .matieres__img img, .portrait__grande, .fiche__media, .fiche__media img,
+.newsletter__img img, .auth__img img { border-radius: var(--rayon-l); }
+.matieres__img { border-radius: var(--rayon-l); overflow: hidden; }
+.matieres__img figcaption {
+  background: rgba(20, 20, 18, .3); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  padding: .4rem .7rem; border-radius: 999px; border: var(--bord-verre-sombre);
+}
+
+/* Tuiles : texte dans un panneau de verre */
+.tuile { border-radius: var(--rayon-l); }
+.tuile::after { background: linear-gradient(transparent 60%, rgba(0, 0, 0, .25)); }
+.tuile__texte {
+  left: 1rem; right: 1rem; bottom: 1rem; padding: 1rem 1.1rem; border-radius: 18px;
+  background: rgba(20, 20, 18, .24); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre-sombre); box-shadow: var(--ombre-verre-sombre);
+}
+.tuile__fleche { background: rgba(255, 255, 255, .7); }
+
+/* Section sombre avec halos */
+.section--encre {
+  background:
+    radial-gradient(700px 400px at 85% 0%, rgba(198, 170, 144, .22), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(168, 72, 42, .14), transparent 60%),
+    var(--encre);
+}
+.liste-matieres {
+  padding: .5rem 1.25rem; margin-top: 2.5rem;
+  background: rgba(255, 255, 255, .05); border: var(--bord-verre-sombre); border-radius: var(--rayon-l);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.liste-matieres li:first-child { border-top: 0; }
+.liste-matieres li:last-child { border-bottom: 0; }
+
+/* FAQ en cartes de verre */
+.faq__liste { border-top: 0; display: grid; gap: .6rem; }
+.faq details {
+  border: var(--bord-verre); border-radius: 18px; padding: 0 1.2rem;
+  background: var(--verre); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--ombre-verre);
+}
+
+/* Newsletter */
+.newsletter { background: linear-gradient(135deg, #cdb39a, #c2a487 60%, #b8977a); }
+.newsletter__img { padding: 1.25rem 0 1.25rem 1.25rem; }
+.newsletter__form {
+  border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; overflow: hidden;
+  background: rgba(255, 255, 255, .28); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--ombre-verre);
+}
+.newsletter__form input { padding-left: 1.4rem; }
+
+.pied__social .icone-btn { background: rgba(255, 255, 255, .05); }
+
+/* Panneaux de verre : récap, filtres, boîtes, formulaires, admin */
+.recap, .boite, .admin__carte, .kpi, .auth__form, .vide, .filtres, .option, .avertissement-paiement, .flash, .panneau {
+  background: var(--verre); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre); box-shadow: var(--ombre-verre); border-radius: var(--rayon-l);
+}
+.filtres { padding: 1.4rem; }
+.auth__form { margin: 2rem auto; }
+.vide { border-style: solid; }
+.flash { border-left-width: 4px; }
+.flash--success { border-left-color: var(--succes); }
+.flash--danger { border-left-color: var(--danger); background: rgba(246, 225, 220, .6); }
+.flash--warning { border-left-color: #a5782a; background: rgba(246, 236, 214, .6); }
+.flash--info { border-left-color: var(--gris); }
+.avertissement-paiement { border-left: 4px solid #a5782a; background: rgba(246, 236, 214, .55); }
+.option { border-radius: 16px; }
+.option:has(input:checked) { background: var(--verre-fort); }
+.lignes { border-top: 0; }
+.ligne { border-bottom: 1px solid rgba(26, 26, 24, .08); }
+.ligne img, .recap__articles img, .admin__produit img { border-radius: 10px; }
+.tableau-defile.admin__carte { padding: .5rem 1.25rem; }
+.kpi { border-radius: 18px; }
+dl.recap { background: none !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 1rem 0 0 !important; }
+
+/* Champs */
+.input, .champ input, .champ select, .champ textarea, .filtres input[type="number"], .barre-outils select {
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(26, 26, 24, .12); border-radius: var(--rayon);
+}
+.quantite, .btn-favori { background: rgba(255, 255, 255, .55); border-color: rgba(26, 26, 24, .12); }
+.puce { background: rgba(255, 255, 255, .5); border-color: rgba(26, 26, 24, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.pagination a, .pagination span { background: rgba(255, 255, 255, .45); border-color: rgba(26, 26, 24, .1); }
+
+/* Boutons */
+.btn { box-shadow: 0 6px 20px rgba(26, 26, 24, .12); }
+.btn--contour { background: rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--ombre-verre); }
+.btn--contour:hover { background: var(--encre); }
+.btn--clair { box-shadow: var(--ombre-verre); }
+
+/* Toast */
+.toast {
+  background: rgba(22, 22, 20, .72); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou);
+  border: var(--bord-verre-sombre); border-radius: 18px; box-shadow: var(--ombre-verre-sombre);
+}
+.toast.toast--erreur { background: rgba(140, 40, 30, .82); }
+
+/* Repli sans backdrop-filter : panneaux plus opaques */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .verre, .recap, .boite, .admin__carte, .kpi, .auth__form, .filtres, .faq details, .entete, .panneau { background: rgba(249, 249, 244, .96); }
+}
+@media (max-width: 900px) {
+  .heros__media { margin: 0; border-radius: 0; }
+  .newsletter__img { padding: 1rem 1rem 0; }
+}

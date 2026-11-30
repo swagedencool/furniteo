@@ -1,0 +1,108 @@
+/* =========================================================
+   Effets : transitions entre pages, apparitions au défilement,
+   parallaxe douce, en-tête vivant. Tout est coupé si l'utilisateur
+   demande moins d'animations.
+   ========================================================= */
+
+/* ---------- Transition entre pages (View Transitions, Chrome / Edge / Safari récents) ---------- */
+@view-transition { navigation: auto; }
+
+/* La barre du haut et l'en-tête restent immobiles : seul le contenu change */
+.topbar { view-transition-name: topbar; }
+.entete { view-transition-name: entete; }
+
+::view-transition-old(root) { animation: page-sortie .32s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: page-entree .55s cubic-bezier(.16, 1, .3, 1) .06s both; }
+@keyframes page-sortie { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+@keyframes page-entree { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+
+/* Navigateurs sans View Transitions : simple fondu d'arrivée */
+@supports not (view-transition-name: none) {
+  main { animation: page-entree .6s cubic-bezier(.16, 1, .3, 1) both; }
+}
+
+/* ---------- Apparition au défilement ---------- */
+.js [data-revele] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity .9s cubic-bezier(.16, 1, .3, 1),
+    transform .9s cubic-bezier(.16, 1, .3, 1),
+    filter .9s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: var(--delai, 0s);
+}
+.js [data-revele].est-visible { opacity: 1; transform: none; filter: none; }
+
+/* Images qui se dévoilent comme un rideau, avec un léger dézoom */
+.js [data-revele="image"] { transform: none; filter: none; clip-path: inset(12% 6% 12% 6% round 22px); opacity: 0; transition: clip-path 1.2s cubic-bezier(.16, 1, .3, 1), opacity .8s ease; transition-delay: var(--delai, 0s); }
+.js [data-revele="image"].est-visible { clip-path: inset(0 0 0 0 round 22px); opacity: 1; }
+.js [data-revele="image"] img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--delai, 0s); }
+.js [data-revele="image"].est-visible img { transform: scale(1); }
+
+/* Titres qui montent mot par mot */
+.mot { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.mot > span { display: inline-block; }
+.js [data-revele="mots"] { opacity: 1; transform: none; filter: none; }
+.js [data-revele="mots"] .mot > span { transform: translateY(105%); transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 45ms); }
+.js [data-revele="mots"].est-visible .mot > span { transform: none; }
+
+/* ---------- Héros : parallaxe et souffle de l'image ---------- */
+.heros__media img, .heros-page > img { will-change: transform; transform: translate3d(0, var(--parallaxe, 0px), 0) scale(1.08); }
+.js .heros__media img { animation: heros-souffle 2.4s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes heros-souffle { from { transform: translate3d(0, 0, 0) scale(1.18); filter: brightness(.85); } }
+
+/* ---------- En-tête : plus dense une fois la page défilée ---------- */
+.entete { transition: background-color .4s ease, box-shadow .4s ease; }
+.entete.est-defile { background: rgba(246, 243, 236, .78); box-shadow: 0 1px 0 rgba(26, 26, 24, .06), 0 14px 40px rgba(70, 52, 32, .10); }
+.entete__inner { transition: min-height .4s cubic-bezier(.16, 1, .3, 1); }
+.entete.est-defile .entete__inner { min-height: 62px; }
+
+/* Soulignement qui se dessine sous les liens de navigation */
+.nav a { position: relative; border-bottom: 0 !important; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---------- Boutons : reflet de lumière au survol ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+.btn:hover::before { transform: translateX(120%); }
+.btn:active { transform: scale(.98); }
+
+/* ---------- Cartes produit : élévation douce ---------- */
+.carte { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.carte:hover { transform: translateY(-4px); }
+.carte__media { transition: box-shadow .5s cubic-bezier(.16, 1, .3, 1); }
+.carte:hover .carte__media { box-shadow: 0 24px 50px rgba(70, 52, 32, .16); }
+
+/* Panneaux de verre : reflet qui suit la souris */
+/* (uniquement sur des éléments qui ne sont pas « sticky », pour ne pas casser leur position) */
+.carte-matiere, .stats > div, .engagements > div, .frise li, .entretien > div, .etapes-fabrication li, .contact__infos > div {
+  position: relative;
+}
+[data-lueur]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .24), transparent 45%);
+  opacity: 0; transition: opacity .4s ease;
+}
+[data-lueur]:hover::before { opacity: 1; }
+
+/* Chiffres qui défilent */
+[data-compteur] { font-variant-numeric: tabular-nums; }
+
+/* ---------- Moins d'animations demandé : tout est immédiat ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .js [data-revele], .js [data-revele="image"], .js [data-revele="image"] img, .js [data-revele="mots"] .mot > span {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important;
+  }
+  .heros__media img, .heros-page > img { transform: none !important; animation: none !important; }
+  .carte:hover { transform: none; }
+}

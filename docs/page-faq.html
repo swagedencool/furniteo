@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions fréquentes · furniteo</title>
+  <meta name="description" content="Mobilier présent, jamais bruyant. Dessiné à Copenhague, fabriqué lentement par des ateliers européens.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Toutes les feuilles de style du site, regroupées et compressées (voir assets/paquet.php) -->
+  <link rel="stylesheet" href="/furniteo/assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1a18'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='600' fill='%23f2efe8' text-anchor='middle'>f</text></svg>">
+  <script nonce="gFtm5fLHLGAuUgD2TWd8Tw==">
+    // ?capture : rendu figé pour les captures d'écran (vidéo de présentation) : ni intro, ni apparitions.
+    var captureEcran = /[?&]capture\b/.test(location.search);
+    // Le JavaScript est disponible : les effets d'apparition peuvent masquer les éléments au départ.
+    if (!captureEcran) document.documentElement.classList.add('js');
+    else document.addEventListener('DOMContentLoaded', function () {
+      // En capture, toutes les images se chargent tout de suite (pas de chargement différé)
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+    // Intro du logo : une seule fois par session, jamais si l'utilisateur limite les animations.
+    // Posé avant l'affichage pour éviter de voir le site une fraction de seconde.
+    try {
+      if (!captureEcran && !sessionStorage.getItem('furniteo-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('avec-intro');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/furniteo/assets/site.js" defer></script>
+  <script src="/furniteo/assets/demo/donnees.js" defer></script>
+  <script src="/furniteo/assets/demo/demo.js" defer></script>
+</head>
+<body class="" data-base="/furniteo/" data-csrf="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">
+<div class="demo-bandeau" role="note" style="background:#111110;color:#f2efe8;font:500 12.5px/1.4 Inter,sans-serif;text-align:center;padding:.5rem 1rem">Version de démonstration : les commandes et les comptes ne sont pas réels, tout reste dans ton navigateur.</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas></canvas>
+  <button class="intro__passer" type="button" tabindex="-1">Passer</button>
+</div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="conteneur topbar__inner">
+    <span>Édition 04 — Automne / Hiver 2026</span>
+    <span class="topbar__centre">−10 % sur ta première commande avec le code <strong>BIENVENUE10</strong></span>
+    <span class="topbar__droite"><a href="/furniteo/suivi.html">Suivre ma commande</a> · Livraison offerte en Europe</span>
+  </div>
+</div>
+
+<header class="entete" id="entete">
+  <div class="conteneur entete__inner">
+    <button class="entete__burger icone-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu>
+      <svg class="icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Ouvrir le menu</span>
+    </button>
+
+    <a class="logo" href="/furniteo/">furniteo</a>
+
+    <nav class="nav" id="nav-principale" aria-label="Catégories">
+      <ul>
+                  <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+                  <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+                  <li><a href="/furniteo/collections.html">Collections</a></li>
+                <li class="nav__mobile-only"><a href="/furniteo/favoris.html">Favoris</a></li>
+        <li class="nav__mobile-only"><a href="/furniteo/compte/connexion.html">Se connecter</a></li>
+      </ul>
+    </nav>
+
+    <div class="entete__actions">
+      <a class="icone-btn" href="/furniteo/boutique.html#recherche" data-ouvrir-recherche aria-controls="panneau-recherche" aria-expanded="false">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Rechercher</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/compte/connexion.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="sr">Se connecter</span>
+      </a>
+      <a class="icone-btn entete__masque-mobile" href="/furniteo/favoris.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span class="sr">Favoris</span>
+      </a>
+      <a class="icone-btn panier-lien" href="/furniteo/panier.html">
+        <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>        <span class="panier-lien__nb" data-panier-nb>0</span>
+        <span class="sr">article(s) dans le panier</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recherche" id="panneau-recherche" hidden>
+    <form class="conteneur recherche__form" action="/furniteo/boutique.html" method="get" role="search">
+      <label class="sr" for="recherche-q">Rechercher un produit</label>
+      <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>      <input id="recherche-q" name="q" type="search" placeholder="Rechercher une pièce, une matière…" autocomplete="off"
+             aria-autocomplete="list" aria-controls="recherche-suggestions" data-recherche>
+      <button class="icone-btn" type="button" data-fermer-recherche><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer la recherche</span></button>
+    </form>
+    <div class="conteneur">
+      <ul class="recherche__suggestions" id="recherche-suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+      <p class="recherche__etat" role="status" aria-live="polite" data-recherche-etat></p>
+    </div>
+  </div>
+</header>
+
+<div class="tiroir-fond" data-tiroir-fond hidden></div>
+<aside class="tiroir" id="mini-panier" aria-labelledby="mini-panier-titre" role="dialog" aria-modal="true" hidden data-tiroir>
+  <div class="tiroir__tete">
+    <h2 id="mini-panier-titre">Ton panier</h2>
+    <button class="icone-btn" type="button" data-fermer-tiroir><svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr">Fermer le panier</span></button>
+  </div>
+  <div class="tiroir__corps" data-tiroir-corps aria-live="polite"></div>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<main id="contenu" tabindex="-1">
+
+<div class="page-tete">
+  <div class="conteneur">
+    <ol class="fil" aria-label="Fil d'Ariane"><li><a href="/furniteo/">Accueil</a></li><li aria-current="page">Questions fréquentes</li></ol>
+    <h1>Questions fréquentes</h1>
+    <p>Tout ce qu&#039;on nous demande le plus souvent.</p>
+  </div>
+</div>
+
+<div class="conteneur">
+  <div class="prose">
+          <h2>Quels sont les délais de livraison ?</h2>
+      <p>Les pièces en stock sont livrées en 5 à 8 jours ouvrés. Les pièces fabriquées à la commande (canapés, grandes tables) en 3 à 5 semaines. La date estimée est affichée sur chaque fiche produit.</p>
+          <h2>La livraison est-elle vraiment offerte ?</h2>
+      <p>Oui, partout en Europe, au pied de l&#039;immeuble. L&#039;option livraison en pièce avec installation coûte 149 €.</p>
+          <h2>Puis-je voir les pièces avant d&#039;acheter ?</h2>
+      <p>Oui, dans notre showroom de Copenhague, du lundi au samedi. Nous envoyons aussi des échantillons de tissus et de bois sur demande.</p>
+          <h2>Comment fonctionnent les codes promo ?</h2>
+      <p>Saisis ton code dans le panier : la remise est recalculée automatiquement. Un seul code par commande.</p>
+          <h2>Comment suivre ma commande ?</h2>
+      <p>Depuis ton compte, ou sans compte via la page « Suivre ma commande » avec ton numéro et ton e-mail.</p>
+          <h2>Proposez-vous des réparations ?</h2>
+      <p>Oui : pièces détachées garanties 10 ans, et notre atelier de Copenhague répare et retapisse toutes nos pièces.</p>
+          </div>
+</div>
+
+</main>
+
+<section class="newsletter" aria-labelledby="newsletter-titre">
+  <div class="newsletter__img">
+    <img src="/furniteo/assets/img/newsletter-chair.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+  </div>
+  <div class="newsletter__corps">
+    <p class="surtitre">furniteo Notes · Lettres occasionnelles</p>
+    <h2 class="titre-xl" id="newsletter-titre">Objets nouveaux, techniques anciennes, pièces réfléchies.</h2>
+    <form class="newsletter__form" action="/furniteo/newsletter.html" method="post" data-newsletter>
+      <input type="hidden" name="csrf" value="92207c632bc33d14d073db05b066b295e9f04adc51591f9615760da3cd3f7334">      <input type="hidden" name="retour" value="page.php?p=faq">
+      <label class="sr" for="newsletter-email">Adresse e-mail</label>
+      <input id="newsletter-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      <button type="submit">S'inscrire <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+    </form>
+        <p class="newsletter__mention">En vous inscrivant, vous acceptez notre <a href="/furniteo/page-confidentialite.html">politique de confidentialité</a>. Désinscription à tout moment.</p>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="/furniteo/">furniteo</a>
+        <p>Du mobilier durable pour des espaces réfléchis. Dessiné à Copenhague, fabriqué partout en Europe.</p>
+        <ul class="pied__social">
+          <li><a class="icone-btn icone-btn--rond" href="https://www.instagram.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://x.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span class="sr">X</span></a></li>
+          <li><a class="icone-btn icone-btn--rond" href="https://www.linkedin.com/" rel="noopener"><svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10v9M5 6v.5M10 19v-9M10 14c0-2.5 1.5-4 3.5-4S17 11.5 17 14v5"/></svg><span class="sr">LinkedIn</span></a></li>
+        </ul>
+      </div>
+      <nav class="pied__col" aria-label="Collection">
+        <h2>Collection</h2>
+        <ul>
+          <li><a href="/furniteo/boutique.html?nouveautes=1">Nouveautés</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=assises">Assises</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=tables">Tables</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=luminaires">Luminaires</a></li>
+          <li><a href="/furniteo/boutique.html?categorie=objets">Objets</a></li>
+          <li><a href="/furniteo/collections.html">Collections</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="La maison">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="/furniteo/page-histoire.html">Notre histoire</a></li>
+          <li><a href="/furniteo/designer-philippe-starck.html">Designers</a></li>
+          <li><a href="/furniteo/materiaux.html">Matières</a></li>
+          <li><a href="/furniteo/page-showrooms.html">Showrooms</a></li>
+        </ul>
+      </nav>
+      <nav class="pied__col" aria-label="Service client">
+        <h2>Service client</h2>
+        <ul>
+          <li><a href="/furniteo/page-livraison.html">Livraison</a></li>
+          <li><a href="/furniteo/page-entretien.html">Guide d'entretien</a></li>
+          <li><a href="/furniteo/contact.html">Contact</a></li>
+          <li><a href="/furniteo/suivi.html">Suivre ma commande</a></li>
+          <li><a href="/furniteo/page-retours.html">Retours et échanges</a></li>
+          <li><a href="/furniteo/page-faq.html">Questions fréquentes</a></li>
+          <li><a href="/furniteo/compte/connexion.html">Mon compte</a></li>
+        </ul>
+      </nav>
+      <div class="pied__col">
+        <h2>Copenhague</h2>
+        <address>Frederiksgade 7<br>1265 København K<br>Lun–sam · 10h–18h</address>
+      </div>
+    </div>
+    <p class="pied__geant" aria-hidden="true">furniteo</p>
+    <div class="pied__bas">
+      <span>© 2026 furniteo · Projet de test, aucun paiement réel</span>
+      <ul>
+        <li><a href="/furniteo/page-confidentialite.html">Confidentialité</a></li>
+        <li><a href="/furniteo/page-cgv.html">Conditions</a></li>
+        <li><a href="/furniteo/page-accessibilite.html">Accessibilité</a></li>
+        <li><span>FR / EUR</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
